@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutta® – Naturalna Ochrona Przed Kleszczami i Komarami | Znajdź Swój Zestaw</title>
+<meta name="description" content="Nutta® z Citriodiol® – naturalna, skuteczna ochrona przed kleszczami i komarami. Do 5h działania. Bez DEET. Bezpieczna dla całej rodziny. Sprawdź swój spersonalizowany zestaw.">
+<style>
+  :root {
+    --forest: #1A3A2A;
+    --forest-mid: #2D5A3D;
+    --forest-light: #4A7C59;
+    --citrus: #E8821A;
+    --citrus-light: #F5A842;
+    --cream: #F5EDD8;
+    --cream-dark: #EDE0C4;
+    --white: #FFFFFF;
+    --text-dark: #1A1A1A;
+    --text-mid: #3D3D3D;
+    --text-light: #6B6B6B;
+    --danger: #C0392B;
+    --success: #27AE60;
+    --shadow: 0 8px 32px rgba(26,58,42,0.15);
+    --shadow-lg: 0 20px 60px rgba(26,58,42,0.2);
+    --radius: 16px;
+    --radius-sm: 8px;
+    --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:1000;
+    background: rgba(26,58,42,0.97);
+    backdrop-filter: blur(12px);
+    padding: 14px 24px;
+    display: flex; align-items:center; justify-content:space-between;
+  }
+  .nav-logo {
+    font-size: 1.4rem; font-weight:800; color: var(--white);
+    text-decoration:none; letter-spacing:-0.5px;
+  }
+  .nav-logo span { color: var(--citrus); }
+  .nav-cta {
+    background: var(--citrus); color: var(--white);
+    border:none; padding: 10px 22px; border-radius:50px;
+    font-weight:700; font-size:0.85rem; cursor:pointer;
+    text-decoration:none; transition: var(--transition);
+    white-space:nowrap;
+  }
+  .nav-cta:hover { background: var(--citrus-light); transform:translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items:center;
+    overflow:hidden;
+    padding-top: 70px;
+  }
+  .hero-bg {
+    position:absolute; inset:0;
+    background-size:cover; background-position:center;
+    transition: opacity 0.8s ease;
+  }
+  .hero-overlay {
+    position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(26,58,42,0.88) 0%, rgba(26,58,42,0.55) 60%, rgba(26,58,42,0.2) 100%);
+  }
+  .hero-content {
+    position:relative; z-index:2;
+    max-width:680px; padding: 60px 40px 60px 60px;
+  }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background: rgba(232,130,26,0.2); border:1px solid rgba(232,130,26,0.5);
+    color: var(--citrus-light); padding: 6px 16px; border-radius:50px;
+    font-size:0.8rem; font-weight:700; letter-spacing:0.5px;
+    text-transform:uppercase; margin-bottom:20px;
+  }
+  .hero-headline {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight:900; color: var(--white);
+    line-height:1.1; margin-bottom:16px;
+    letter-spacing:-1px;
+  }
+  .hero-headline .accent { color: var(--citrus-light); }
+  .hero-sub {
+    font-size: 1.15rem; color: rgba(255,255,255,0.88);
+    line-height:1.6; margin-bottom:32px;
+    max-width:520px;
+  }
+  .hero-stats {
+    display:flex; gap:24px; margin-bottom:36px; flex-wrap:wrap;
+  }
+  .hero-stat {
+    text-align:center;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,0.2);
+    padding:14px 20px; border-radius:12px;
+    min-width:90px;
+  }
+  .hero-stat-num {
+    font-size:1.6rem; font-weight:900; color: var(--citrus-light);
+    display:block; line-height:1;
+  }
+  .hero-stat-label {
+    font-size:0.72rem; color:rgba(255,255,255,0.75);
+    text-transform:uppercase; letter-spacing:0.5px; margin-top:4px;
+  }
+  .hero-btn {
+    display:inline-flex; align-items:center; gap:10px;
+    background: var(--citrus); color:var(--white);
+    padding:18px 36px; border-radius:50px;
+    font-size:1.05rem; font-weight:800; text-decoration:none;
+    border:none; cursor:pointer;
+    box-shadow: 0 8px 24px rgba(232,130,26,0.4);
+    transition: var(--transition); letter-spacing:0.3px;
+    animation: pulse-btn 2.5s infinite;
+  }
+  @keyframes pulse-btn {
+    0%,100% { box-shadow: 0 8px 24px rgba(232,130,26,0.4); }
+    50% { box-shadow: 0 12px 36px rgba(232,130,26,0.65); }
+  }
+  .hero-btn:hover { background: var(--citrus-light); transform:translateY(-3px) scale(1.02); }
+  .hero-trust {
+    margin-top:20px; display:flex; align-items:center; gap:12px;
+    flex-wrap:wrap;
+  }
+  .hero-trust-item {
+    display:flex; align-items:center; gap:6px;
+    color:rgba(255,255,255,0.75); font-size:0.82rem;
+  }
+  .hero-trust-item span { color: var(--citrus-light); font-size:1rem; }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 80px 24px; }
+  .container { max-width:1100px; margin:0 auto; }
+  .section-tag {
+    display:inline-block;
+    background: rgba(26,58,42,0.08); color: var(--forest);
+    padding:5px 14px; border-radius:50px;
+    font-size:0.78rem; font-weight:700; letter-spacing:1px;
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .section-title {
+    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    font-weight:900; color: var(--forest);
+    line-height:1.15; margin-bottom:16px; letter-spacing:-0.5px;
+  }
+  .section-title .accent { color: var(--citrus); }
+  .section-sub {
+    font-size:1.05rem; color: var(--text-mid);
+    line-height:1.7; max-width:640px;
+  }
+
+  /* ─── PROBLEM SECTION ─── */
+  #problem { background: var(--white); }
+  .problem-grid {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:40px; align-items:center; margin-top:48px;
+  }
+  .problem-list { display:flex; flex-direction:column; gap:20px; }
+  .problem-item {
+    display:flex; gap:16px; align-items:flex-start;
+    padding:20px; background: var(--cream);
+    border-radius:var(--radius); border-left:4px solid var(--citrus);
+    transition: var(--transition);
+  }
+  .problem-item:hover { transform:translateX(4px); box-shadow: var(--shadow); }
+  .problem-icon { font-size:1.8rem; flex-shrink:0; margin-top:2px; }
+  .problem-title { font-weight:800; font-size:1rem; color:var(--forest); margin-bottom:4px; }
+  .problem-desc { font-size:0.9rem; color:var(--text-mid); line-height:1.5; }
+  .problem-visual {
+    background: linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 100%);
+    border-radius:var(--radius); padding:36px;
+    color:var(--white); text-align:center;
+  }
+  .stat-big { font-size:4rem; font-weight:900; color:var(--citrus-light); line-height:1; }
+  .stat-label { font-size:1rem; opacity:0.85; margin-top:8px; margin-bottom:28px; }
+  .stat-divider { border:none; border-top:1px solid rgba(255,255,255,0.2); margin:20px 0; }
+  .stat-row { display:flex; justify-content:space-around; }
+  .stat-mini-num { font-size:2rem; font-weight:900; color:var(--citrus-light); }
+  .stat-mini-label { font-size:0.78rem; opacity:0.75; margin-top:4px; }
+
+  /* ─── CITRIODIOL ─── */
+  #citriodiol { background: var(--forest); }
+  #citriodiol .section-tag { background:rgba(232,130,26,0.2); color:var(--citrus-light); }
+  #citriodiol .section-title { color:var(--white); }
+  #citriodiol .section-sub { color:rgba(255,255,255,0.75); }
+  .citrio-grid {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:24px; margin-top:48px;
+  }
+  .citrio-card {
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:var(--radius); padding:28px 24px;
+    transition: var(--transition);
+  }
+  .citrio-card:hover {
+    background:rgba(255,255,255,0.12);
+    transform:translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+  }
+  .citrio-icon { font-size:2.2rem; margin-bottom:14px; }
+  .citrio-title { font-weight:800; color:var(--white); margin-bottom:8px; font-size:1rem; }
+  .citrio-desc { font-size:0.88rem; color:rgba(255,255,255,0.72); line-height:1.6; }
+  .citrio-badges {
+    display:flex; flex-wrap:wrap; gap:12px; margin-top:40px;
+  }
+  .citrio-badge {
+    background:rgba(232,130,26,0.15); border:1px solid rgba(232,130,26,0.4);
+    color:var(--citrus-light); padding:8px 18px; border-radius:50px;
+    font-size:0.82rem; font-weight:700;
+  }
+
+  /* ─── SOCIAL PROOF ─── */
+  #reviews { background: var(--cream); }
+  .reviews-grid {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:24px; margin-top:48px;
+  }
+  .review-card {
+    background:var(--white); border-radius:var(--radius);
+    padding:28px; box-shadow: var(--shadow);
+    transition: var(--transition); position:relative;
+  }
+  .review-card:hover { transform:translateY(-4px); box-shadow: var(--shadow-lg); }
+  .review-stars { color:#F5A623; font-size:1.1rem; margin-bottom:12px; }
+  .review-text {
+    font-size:0.95rem; color:var(--text-mid);
+    line-height:1.65; font-style:italic; margin-bottom:16px;
+  }
+  .review-author {
+    display:flex; align-items:center; gap:12px;
+  }
+  .review-avatar {
+    width:42px; height:42px; border-radius:50%;
+    background:linear-gradient(135deg,var(--forest-light),var(--forest));
+    display:flex; align-items:center; justify-content:center;
+    color:var(--white); font-weight:800; font-size:1rem;
+    flex-shrink:0;
+  }
+  .review-name { font-weight:700; font-size:0.9rem; color:var(--forest); }
+  .review-segment { font-size:0.78rem; color:var(--text-light); }
+  .review-platform {
+    position:absolute; top:20px; right:20px;
+    font-size:0.72rem; color:var(--text-light);
+    background:var(--cream); padding:3px 10px; border-radius:50px;
+  }
+  .reviews-summary {
+    display:flex; gap:32px; align-items:center;
+    background:var(--forest); color:var(--white);
+    border-radius:var(--radius); padding:32px 40px;
+    margin-top:40px; flex-wrap:wrap;
+  }
+  .reviews-score { text-align:center; }
+  .reviews-score-num { font-size:3.5rem; font-weight:900; color:var(--citrus-light); line-height:1; }
+  .reviews-score-stars { color:#F5A623; font-size:1.3rem; }
+  .reviews-score-count { font-size:0.82rem; opacity:0.7; margin-top:4px; }
+  .reviews-divider { width:1px; height:80px; background:rgba(255,255,255,0.2); }
+  .reviews-points { display:flex; flex-direction:column; gap:10px; flex:1; }
+  .reviews-point { display:flex; align-items:center; gap:10px; font-size:0.92rem; }
+  .reviews-point-check { color:var(--citrus-light); font-size:1.1rem; }
+
+  /* ─── QUIZ SECTION ─── */
+  #quiz-section { background: var(--white); }
+  .quiz-intro {
+    text-align:center; max-width:680px; margin:0 auto 48px;
+  }
+  .quiz-wrapper {
+    max-width:720px; margin:0 auto;
+    background:var(--cream); border-radius:24px;
+    box-shadow: var(--shadow-lg); overflow:hidden;
+  }
+
+  /* Quiz Progress */
+  .quiz-progress-bar {
+    height:5px; background:rgba(26,58,42,0.1);
+    position:relative;
+  }
+  .quiz-progress-fill {
+    height:100%; background:linear-gradient(90deg,var(--forest),var(--citrus));
+    border-radius:0 3px 3px 0;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    width:0%;
+  }
+  .quiz-progress-label {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:14px 24px 0;
+    font-size:0.8rem; color:var(--text-light); font-weight:600;
+  }
+
+  /* Quiz Slides */
+  .quiz-slide {
+    display:none; padding:36px 40px 40px;
+    animation: slideIn 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .quiz-slide.active { display:block; }
+  @keyframes slideIn {
+    from { opacity:0; transform:translateX(30px); }
+    to { opacity:1; transform:translateX(0); }
+  }
+
+  /* Start slide */
+  .quiz-start-icon {
+    width:72px; height:72px; border-radius:50%;
+    background:linear-gradient(135deg,var(--forest),var(--forest-mid));
+    display:flex; align-items:center; justify-content:center;
+    font-size:2rem; margin:0 auto 20px;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-8px); }
+  }
+  .quiz-start-title {
+    font-size:1.6rem; font-weight:900; color:var(--forest);
+    text-align:center; margin-bottom:8px; line-height:1.2;
+  }
+  .quiz-start-sub {
+    text-align:center; color:var(--text-mid);
+    font-size:0.95rem; margin-bottom:28px; line-height:1.6;
+  }
+  .quiz-start-perks {
+    display:flex; flex-direction:column; gap:10px; margin-bottom:32px;
+  }
+  .quiz-start-perk {
+    display:flex; align-items:center; gap:12px;
+    background:var(--white); padding:12px 16px; border-radius:10px;
+    font-size:0.9rem; color:var(--text-dark); font-weight:500;
+  }
+  .quiz-start-perk-icon { font-size:1.2rem; }
+
+  /* Question slide */
+  .quiz-q-tag {
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(26,58,42,0.08); color:var(--forest);
+    padding:4px 12px; border-radius:50px;
+    font-size:0.72rem; font-weight:700; letter-spacing:0.5px;
+    text-transform:uppercase; margin-bottom:12px;
+  }
+  .quiz-q-text {
+    font-size:1.35rem; font-weight:800; color:var(--forest);
+    line-height:1.3; margin-bottom:8px;
+  }
+  .quiz-q-hint {
+    font-size:0.85rem; color:var(--text-light);
+    margin-bottom:24px; display:flex; align-items:center; gap:6px;
+  }
+  .quiz-options { display:flex; flex-direction:column; gap:12px; }
+  .quiz-option {
+    display:flex; align-items:center; gap:14px;
+    background:var(--white); border:2px solid transparent;
+    border-radius:12px; padding:16px 18px; cursor:pointer;
+    transition: var(--transition); text-align:left; width:100%;
+    font-size:0.95rem; color:var(--text-dark);
+  }
+  .quiz-option:hover {
+    border-color:var(--forest-light);
+    background:rgba(26,58,42,0.04);
+    transform:translateX(4px);
+  }
+  .quiz-option.selected {
+    border-color:var(--forest);
+    background:rgba(26,58,42,0.06);
+  }
+  .quiz-option.selected::after {
+    content:'✓'; margin-left:auto; color:var(--forest);
+    font-weight:900; font-size:1.1rem;
+  }
+  .quiz-option-icon { font-size:1.5rem; flex-shrink:0; }
+  .quiz-option-content { flex:1; }
+  .quiz-option-label { font-weight:700; display:block; margin-bottom:2px; }
+  .quiz-option-desc { font-size:0.8rem; color:var(--text-light); }
+
+  /* Micro-interaction toast */
+  .quiz-toast {
+    display:none; margin-top:16px;
+    background:linear-gradient(135deg,var(--forest),var(--forest-mid));
+    color:var(--white); padding:14px 18px; border-radius:12px;
+    font-size:0.88rem; line-height:1.5;
+    animation: toastIn 0.3s ease;
+  }
+  .quiz-toast.show { display:flex; gap:10px; align-items:flex-start; }
+  @keyframes toastIn {
+    from { opacity:0; transform:translateY(-8px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .quiz-toast-icon { font-size:1.2rem; flex-shrink:0; }
+
+  /* Education slide */
+  .quiz-edu {
+    background:linear-gradient(135deg,var(--forest) 0%,var(--forest-mid) 100%);
+    border-radius:16px; padding:28px; color:var(--white); margin-bottom:24px;
+  }
+  .quiz-edu-tag {
+    display:inline-block; background:rgba(232,130,26,0.25);
+    color:var(--citrus-light); padding:4px 12px; border-radius:50px;
+    font-size:0.72rem; font-weight:700; text-transform:uppercase;
+    letter-spacing:0.5px; margin-bottom:12px;
+  }
+  .quiz-edu-title { font-size:1.15rem; font-weight:800; margin-bottom:16px; }
+  .quiz-edu-stats {
+    display:flex; gap:20px; margin-bottom:16px; flex-wrap:wrap;
+  }
+  .quiz-edu-stat { text-align:center; }
+  .quiz-edu-stat-num { font-size:2rem; font-weight:900; color:var(--citrus-light); }
+  .quiz-edu-stat-label { font-size:0.75rem; opacity:0.75; }
+  .quiz-edu-text { font-size:0.88rem; opacity:0.85; line-height:1.6; }
+  .quiz-edu-highlight {
+    background:rgba(255,255,255,0.1); border-left:3px solid var(--citrus);
+    padding:10px 14px; border-radius:0 8px 8px 0; margin-top:12px;
+    font-size:0.85rem; font-weight:600;
+  }
+
+  /* Email gate */
+  .quiz-email-title {
+    font-size:1.4rem; font-weight:900; color:var(--forest);
+    margin-bottom:8px; text-align:center;
+  }
+  .quiz-email-sub {
+    text-align:center; color:var(--text-mid); font-size:0.9rem;
+    margin-bottom:24px; line-height:1.5;
+  }
+  .quiz-email-perks {
+    display:flex; flex-direction:column; gap:8px; margin-bottom:24px;
+  }
+  .quiz-email-perk {
+    display:flex; align-items:center; gap:10px;
+    font-size:0.88rem; color:var(--text-dark);
+  }
+  .quiz-email-perk-check { color:var(--success); font-size:1rem; }
+  .quiz-form { display:flex; flex-direction:column; gap:14px; }
+  .quiz-input {
+    padding:14px 18px; border:2px solid rgba(26,58,42,0.15);
+    border-radius:10px; font-size:0.95rem; background:var(--white);
+    color:var(--text-dark); transition: var(--transition); outline:none;
+    font-family:inherit;
+  }
+  .quiz-input:focus { border-color:var(--forest); box-shadow:0 0 0 3px rgba(26,58,42,0.1); }
+  .quiz-rodo { font-size:0.75rem; color:var(--text-light); text-align:center; line-height:1.5; }
+
+  /* Navigation buttons */
+  .quiz-nav {
+    display:flex; gap:12px; margin-top:28px; align-items:center;
+  }
+  .quiz-btn-back {
+    background:transparent; border:2px solid rgba(26,58,42,0.2);
+    color:var(--text-mid); padding:12px 20px; border-radius:50px;
+    font-size:0.88rem; font-weight:600; cursor:pointer;
+    transition: var(--transition);
+  }
+  .quiz-btn-back:hover { border-color:var(--forest); color:var(--forest); }
+  .quiz-btn-next {
+    flex:1; background:var(--forest); color:var(--white);
+    border:none; padding:15px 28px; border-radius:50px;
+    font-size:1rem; font-weight:800; cursor:pointer;
+    transition: var(--transition); letter-spacing:0.3px;
+  }
+  .quiz-btn-next:hover { background:var(--forest-mid); transform:translateY(-2px); box-shadow:0 8px 20px rgba(26,58,42,0.3); }
+  .quiz-btn-next:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
+  .quiz-btn-submit {
+    flex:1; background:var(--citrus); color:var(--white);
+    border:none; padding:15px 28px; border-radius:50px;
+    font-size:1rem; font-weight:800; cursor:pointer;
+    transition: var(--transition);
+    box-shadow:0 8px 24px rgba(232,130,26,0.35);
+  }
+  .quiz-btn-submit:hover { background:var(--citrus-light); transform:translateY(-2px); }
+
+  /* ─── RESULTS ─── */
+  #results-section { display:none; background:var(--cream); }
+  .results-hero {
+    background:linear-gradient(135deg,var(--forest) 0%,var(--forest-mid) 100%);
+    padding:48px 40px; text-align:center; color:var(--white);
+  }
+  .results-segment-label {
+    display:inline-block; background:rgba(232,130,26,0.25);
+    color:var(--citrus-light); padding:6px 18px; border-radius:50px;
+    font-size:0.8rem; font-weight:700; text-transform:uppercase;
+    letter-spacing:0.5px; margin-bottom:16px;
+  }
+  .results-name {
+    font-size:1.6rem; font-weight:900; margin-bottom:8px;
+  }
+  .results-tagline {
+    font-size:1rem; opacity:0.8; margin-bottom:32px;
+  }
+  /* WRO Gauge */
+  .wro-gauge {
+    width:160px; height:160px; margin:0 auto 16px;
+    position:relative;
+  }
+  .wro-gauge svg { width:100%; height:100%; transform:rotate(-90deg); }
+  .wro-gauge-bg { fill:none; stroke:rgba(255,255,255,0.15); stroke-width:12; }
+  .wro-gauge-fill {
+    fill:none; stroke:var(--citrus); stroke-width:12;
+    stroke-linecap:round;
+    stroke-dasharray:408; stroke-dashoffset:408;
+    transition:stroke-dashoffset 1.5s cubic-bezier(0.4,0,0.2,1) 0.3s;
+  }
+  .wro-gauge-text {
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .wro-score { font-size:2.4rem; font-weight:900; color:var(--white); line-height:1; }
+  .wro-max { font-size:0.9rem; opacity:0.6; }
+  .wro-label { font-size:1rem; font-weight:700; margin-top:8px; }
+
+  /* Results body */
+  .results-body {
+    max-width:800px; margin:0 auto; padding:48px 24px;
+  }
+  .results-intro {
+    background:var(--white); border-radius:var(--radius);
+    padding:28px 32px; margin-bottom:28px;
+    box-shadow: var(--shadow); border-left:4px solid var(--citrus);
+  }
+  .results-intro-title { font-weight:800; color:var(--forest); margin-bottom:8px; font-size:1.05rem; }
+  .results-intro-text { color:var(--text-mid); line-height:1.65; font-size:0.95rem; }
+
+  /* Protocol */
+  .results-protocol {
+    background:var(--white); border-radius:var(--radius);
+    padding:28px 32px; margin-bottom:28px; box-shadow: var(--shadow);
+  }
+  .results-protocol-title {
+    font-weight:800; color:var(--forest); margin-bottom:20px;
+    font-size:1.05rem; display:flex; align-items:center; gap:8px;
+  }
+  .protocol-steps { display:flex; flex-direction:column; gap:16px; }
+  .protocol-step {
+    display:flex; gap:16px; align-items:flex-start;
+    padding:16px; background:var(--cream); border-radius:10px;
+  }
+  .protocol-step-num {
+    width:32px; height:32px; border-radius:50%;
+    background:var(--forest); color:var(--white);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:900; font-size:0.9rem; flex-shrink:0;
+  }
+  .protocol-step-title { font-weight:700; color:var(--forest); margin-bottom:4px; font-size:0.95rem; }
+  .protocol-step-desc { font-size:0.88rem; color:var(--text-mid); line-height:1.5; }
+
+  /* Products */
+  .results-products {
+    background:var(--white); border-radius:var(--radius);
+    padding:28px 32px; margin-bottom:28px; box-shadow: var(--shadow);
+  }
+  .results-products-title {
+    font-weight:800; color:var(--forest); margin-bottom:20px;
+    font-size:1.05rem; display:flex; align-items:center; gap:8px;
+  }
+  .product-cards { display:flex; flex-direction:column; gap:14px; }
+  .product-card {
+    display:flex; align-items:center; gap:16px;
+    border:2px solid rgba(26,58,42,0.12); border-radius:12px;
+    padding:18px 20px; transition: var(--transition);
+  }
+  .product-card:hover { border-color:var(--forest); box-shadow:var(--shadow); }
+  .product-card-icon { font-size:2rem; flex-shrink:0; }
+  .product-card-info { flex:1; }
+  .product-card-name { font-weight:800; color:var(--forest); font-size:0.95rem; }
+  .product-card-desc { font-size:0.82rem; color:var(--text-light); margin-top:2px; }
+  .product-card-price { font-size:1.3rem; font-weight:900; color:var(--citrus); }
+
+  /* Promo code */
+  .results-promo {
+    background:linear-gradient(135deg,var(--forest) 0%,var(--forest-mid) 100%);
+    border-radius:var(--radius); padding:28px 32px;
+    margin-bottom:28px; text-align:center; color:var(--white);
+  }
+  .promo-label { font-size:0.82rem; opacity:0.75; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px; }
+  .promo-code {
+    font-size:2.2rem; font-weight:900; color:var(--citrus-light);
+    letter-spacing:4px; margin-bottom:6px;
+    text-shadow:0 2px 8px rgba(232,130,26,0.3);
+  }
+  .promo-discount { font-size:1rem; opacity:0.85; margin-bottom:16px; }
+  .promo-timer {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.12); padding:8px 18px; border-radius:50px;
+    font-size:0.88rem; font-weight:700;
+  }
+
+  /* Results reviews */
+  .results-reviews {
+    background:var(--white); border-radius:var(--radius);
+    padding:28px 32px; margin-bottom:28px; box-shadow: var(--shadow);
+  }
+  .results-reviews-title {
+    font-weight:800; color:var(--forest); margin-bottom:16px;
+    font-size:1.05rem; display:flex; align-items:center; gap:8px;
+  }
+  .results-review-item {
+    padding:16px 0; border-bottom:1px solid var(--cream);
+  }
+  .results-review-item:last-child { border-bottom:none; padding-bottom:0; }
+  .results-review-stars { color:#F5A623; font-size:0.9rem; margin-bottom:6px; }
+  .results-review-text { font-size:0.9rem; color:var(--text-mid); font-style:italic; line-height:1.6; margin-bottom:8px; }
+  .results-review-author { font-size:0.8rem; color:var(--text-light); font-weight:600; }
+
+  /* CTA */
+  .results-cta {
+    background:var(--citrus); border-radius:var(--radius);
+    padding:36px 32px; text-align:center;
+    box-shadow:0 12px 40px rgba(232,130,26,0.35);
+  }
+  .results-cta-title { font-size:1.3rem; font-weight:900; color:var(--white); margin-bottom:8px; }
+  .results-cta-sub { color:rgba(255,255,255,0.85); font-size:0.9rem; margin-bottom:24px; }
+  .results-cta-btn {
+    display:inline-block; background:var(--white); color:var(--citrus);
+    padding:16px 40px; border-radius:50px; font-size:1.05rem;
+    font-weight:900; text-decoration:none; transition: var(--transition);
+    box-shadow:0 8px 24px rgba(0,0,0,0.15);
+  }
+  .results-cta-btn:hover { transform:translateY(-3px) scale(1.02); box-shadow:0 12px 32px rgba(0,0,0,0.2); }
+  .results-cta-note { font-size:0.78rem; color:rgba(255,255,255,0.7); margin-top:14px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background:var(--forest); color:rgba(255,255,255,0.65);
+    padding:40px 24px; text-align:center; font-size:0.82rem;
+  }
+  footer a { color:rgba(255,255,255,0.65); text-decoration:none; }
+  footer a:hover { color:var(--citrus-light); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width:768px) {
+    .hero-content { padding:40px 24px; }
+    .hero-headline { font-size:1.9rem; }
+    .hero-stats { gap:12px; }
+    .problem-grid { grid-template-columns:1fr; }
+    .quiz-slide { padding:24px 20px 28px; }
+    .results-hero { padding:36px 24px; }
+    .results-body { padding:32px 16px; }
+    .results-intro, .results-protocol, .results-products, .results-promo, .results-reviews, .results-cta { padding:22px 20px; }
+    .reviews-summary { flex-direction:column; gap:20px; }
+    .reviews-divider { width:100%; height:1px; }
+  }
+  @media (max-width:480px) {
+    .hero-stats { flex-direction:column; align-items:flex-start; }
+    .hero-stat { width:100%; }
+    .quiz-btn-back { display:none; }
+  }
+
+  /* Scroll reveal */
+  .reveal { opacity:0; transform:translateY(30px); transition:opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#" class="nav-logo">NUTTA<span>®</span></a>
+  <a href="#quiz-section" class="nav-cta">🛡️ Znajdź Swój Zestaw</a>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg" style="background-image:url('img/hero-family.jpg')"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Citriodiol® · Rekomendacja CDC · Bez DEET</div>
+    <h1 class="hero-headline" id="heroHeadline">
+      Ciesz się naturą<br><span class="accent">bez strachu</span><br>przed kleszczami
+    </h1>
+    <p class="hero-sub" id="heroSub">
+      Nutta® to naturalna ochrona z Citriodiol® – tak samo skuteczna jak DEET, ale bezpieczna dla całej rodziny. Do 5 godzin spokoju. Jedno psiknięcie wystarczy.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">5h</span>
+        <div class="hero-stat-label">Ochrony</div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">0</span>
+        <div class="hero-stat-label">DEET</div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">100%</span>
+        <div class="hero-stat-label">Naturalne</div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">GIS</span>
+        <div class="hero-stat-label">Certyfikat</div>
+      </div>
+    </div>
+    <button class="hero-btn" onclick="document.getElementById('quiz-section').scrollIntoView({behavior:'smooth'})">
+      🎯 Znajdź Swój Zestaw – 2 minuty
+    </button>
+    <div class="hero-trust">
+      <div class="hero-trust-item"><span>✅</span> Rekomendacja CDC</div>
+      <div class="hero-trust-item"><span>🇬🇧</span> Wybór Armii Brytyjskiej</div>
+      <div class="hero-trust-item"><span>🏆</span> Parents' Picks 2025</div>
+      <div class="hero-trust-item"><span>⭐</span> 4.9/5 (847 opinii)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROBLEM ─── -->
+<section id="problem">
+  <div class="container">
+    <div class="problem-grid">
+      <div>
+        <span class="section-tag">⚠️ Problem</span>
+        <h2 class="section-title">Kleszcze są wszędzie.<br><span class="accent">Nie tylko w lesie.</span></h2>
+        <p class="section-sub">Badania pokazują, że kleszcze bytują w ponad 70% miejskich parków w Polsce. Sezon trwa od marca do listopada. Borelioza to nie mit – to realne ryzyko każdego wyjścia na zewnątrz.</p>
+        <div class="problem-list" style="margin-top:28px;">
+          <div class="problem-item reveal">
+            <div class="problem-icon">🏙️</div>
+            <div>
+              <div class="problem-title">Kleszcze w mieście</div>
+              <div class="problem-desc">Parki, ogrody, skwery – kleszcze są wszędzie tam, gdzie jest trawa i zieleń. Twoje dziecko może mieć kontakt z kleszczem przy piaskownicy.</div>
+            </div>
+          </div>
+          <div class="problem-item reveal">
+            <div class="problem-icon">🦠</div>
+            <div>
+              <div class="problem-title">Borelioza rośnie</div>
+              <div class="problem-desc">29 347 przypadków w 2024 roku – wzrost o 69% w ciągu 2 lat. Nieleczona prowadzi do poważnych problemów zdrowotnych.</div>
+            </div>
+          </div>
+          <div class="problem-item reveal">
+            <div class="problem-icon">☠️</div>
+            <div>
+              <div class="problem-title">DEET – czy to bezpieczne?</div>
+              <div class="problem-desc">Większość preparatów zawiera DEET – syntetyczny pestycyd o udowodnionym działaniu neurotoksycznym. Szczególnie niebezpieczny dla dzieci.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="problem-visual reveal">
+        <div class="stat-big">29 347</div>
+        <div class="stat-label">przypadków boreliozy w Polsce w 2024 r.</div>
+        <hr class="stat-divider">
+        <div class="stat-row">
+          <div>
+            <div class="stat-mini-num">+69%</div>
+            <div class="stat-mini-label">wzrost w 2 lata</div>
+          </div>
+          <div>
+            <div class="stat-mini-num">70%</div>
+            <div class="stat-mini-label">parków miejskich</div>
+          </div>
+          <div>
+            <div class="stat-mini-num">9 mies.</div>
+            <div class="stat-mini-label">sezon kleszczy</div>
+          </div>
+        </div>
+        <hr class="stat-divider">
+        <p style="font-size:0.85rem;opacity:0.8;line-height:1.6;margin-top:8px;">
+          Kleszcze aktywne są od <strong style="color:var(--citrus-light)">marca do listopada</strong>. Nie tylko latem, nie tylko w lesie. Ochrona przez cały sezon to nie przesada – to konieczność.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CITRIODIOL ─── -->
+<section id="citriodiol">
+  <div class="container">
+    <span class="section-tag">🌿 Składnik Aktywny</span>
+    <h2 class="section-title" style="color:var(--white)">Citriodiol® –<br><span style="color:var(--citrus-light)">Natura, która działa</span></h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.75)">
+      Jedyny naturalny składnik aktywny rekomendowany przez CDC (Centrum Kontroli Chorób USA) jako skuteczna alternatywa dla DEET. Pozyskiwany z eukaliptusa cytrynowego – w 100% roślinny.
+    </p>
+    <div class="citrio-badges">
+      <span class="citrio-badge">✅ Rekomendacja CDC</span>
+      <span class="citrio-badge">🇬🇧 Wybór Armii Brytyjskiej</span>
+      <span class="citrio-badge">🏆 Parents' Picks 2025</span>
+      <span class="citrio-badge">🌿 Bez DEET</span>
+      <span class="citrio-badge">👶 Bezpieczny od 3. r.ż.</span>
+      <span class="citrio-badge">📋 GIS nr 9183/23</span>
+    </div>
+    <div class="citrio-grid">
+      <div class="citrio-card reveal">
+        <div class="citrio-icon">🌱</div>
+        <div class="citrio-title">100% Roślinne Pochodzenie</div>
+        <div class="citrio-desc">Pozyskiwany z olejku z eukaliptusa cytrynowego (Eucalyptus citriodora). Produkcja ze zrównoważonych plantacji, bez szkodliwych procesów chemicznych.</div>
+      </div>
+      <div class="citrio-card reveal">
+        <div class="citrio-icon">⚡</div>
+        <div class="citrio-title">Skuteczność jak DEET</div>
+        <div class="citrio-desc">Naukowo udowodniono, że Citriodiol® jest tak samo skuteczny jak wiodące produkty syntetyczne – bez żadnych ryzyk toksyczności i bez nieprzyjemnego zapachu.</div>
+      </div>
+      <div class="citrio-card reveal">
+        <div class="citrio-icon">👶</div>
+        <div class="citrio-title">Bezpieczny dla Rodziny</div>
+        <div class="citrio-desc">Przeszedł rygorystyczne testy bezpieczeństwa. Bezpieczny dla dzieci powyżej 3. roku życia, kobiet w ciąży i osób o wrażliwej skórze. Dermatologicznie testowany.</div>
+      </div>
+      <div class="citrio-card reveal">
+        <div class="citrio-icon">⏱️</div>
+        <div class="citrio-title">Do 5 Godzin Ochrony</div>
+        <div class="citrio-desc">Jedna aplikacja zapewnia do 5 godzin ochrony przed kleszczami i 4 godziny przed komarami. Potwierdzone badaniami GIS nr 9183/23. Jedno psiknięcie = spokój na cały dzień.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SOCIAL PROOF ─── -->
+<section id="reviews">
+  <div class="container">
+    <span class="section-tag">⭐ Opinie</span>
+    <h2 class="section-title">Co mówią nasi<br><span class="accent">zadowoleni klienci</span></h2>
+    <p class="section-sub">Ponad 847 zweryfikowanych opinii. Średnia ocena 4.9/5. Sprawdź, co mówią osoby takie jak Ty.</p>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <span class="review-platform">TrustMate</span>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">„Pierwszy raz od lat weszłam z dziećmi do lasu bez strachu. Nutta pachnie przepięknie, dzieci same proszą o psikanie. Koniec z panicznym sprawdzaniem po każdym spacerze!"</p>
+        <div class="review-author">
+          <div class="review-avatar">K</div>
+          <div>
+            <div class="review-name">Karolina M.</div>
+            <div class="review-segment">Mama 2 dzieci · Warszawa</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <span class="review-platform">TrustMate</span>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">„Używam na każdy bieg w lesie. Lekka, nie klei, zapach cytrusowy – idealna. W tym sezonie zero kleszczy, a biegam po Puszczy Kampinoskiej 4x w tygodniu!"</p>
+        <div class="review-author">
+          <div class="review-avatar">P</div>
+          <div>
+            <div class="review-name">Piotr K.</div>
+            <div class="review-segment">Trail runner · Mazowsze</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <span class="review-platform">TrustMate</span>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">„Mój labrador uwielbia las. Odkąd używam Nutty na jego łapy i brzuch – zero kleszczy. Naturalny skład to dla mnie priorytet. Polecam każdemu właścicielowi psa!"</p>
+        <div class="review-author">
+          <div class="review-avatar">A</div>
+          <div>
+            <div class="review-name">Anna W.</div>
+            <div class="review-segment">Właścicielka labradora · Kraków</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-summary reveal">
+      <div class="reviews-score">
+        <div class="reviews-score-num">4.9</div>
+        <div class="reviews-score-stars">★★★★★</div>
+        <div class="reviews-score-count">847 opinii</div>
+      </div>
+      <div class="reviews-divider"></div>
+      <div class="reviews-points">
+        <div class="reviews-point"><span class="reviews-point-check">✓</span> 97% klientów poleca Nutta® znajomym</div>
+        <div class="reviews-point"><span class="reviews-point-check">✓</span> 94% zauważa skuteczność już przy pierwszym użyciu</div>
+        <div class="reviews-point"><span class="reviews-point-check">✓</span> 91% ceni naturalny skład i przyjemny zapach</div>
+        <div class="reviews-point"><span class="reviews-point-check">✓</span> 89% wraca po kolejne opakowanie przed nowym sezonem</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── QUIZ SECTION ─── -->
+<section id="quiz-section">
+  <div class="container">
+    <div class="quiz-intro">
+      <span class="section-tag">🎯 Twój Spersonalizowany Zestaw</span>
+      <h2 class="section-title">Odpowiedz na 8 pytań,<br><span class="accent">otrzymaj idealną ochronę</span></h2>
+      <p class="section-sub">Każdy ma inne potrzeby. Nasz quiz w 2 minuty dopasuje Nutta® do Twojego stylu życia i wyliczy Twój Wskaźnik Ryzyka Odkleszczowego (WRO).</p>
+    </div>
+
+    <div class="quiz-wrapper">
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="progressFill"></div>
+      </div>
+      <div class="quiz-progress-label" id="progressLabel" style="display:none">
+        <span id="progressText">Pytanie 1 z 8</span>
+        <span id="progressPct">0%</span>
+      </div>
+
+      <!-- SLIDE 1: START -->
+      <div class="quiz-slide active" id="slide-1">
+        <div class="quiz-start-icon">🛡️</div>
+        <h2 class="quiz-start-title">Sprawdź Swój Wskaźnik<br>Ryzyka Odkleszczowego</h2>
+        <p class="quiz-start-sub">Audyt bezpieczeństwa Twojej rodziny – spersonalizowany protokół w 2 minuty</p>
+        <div class="quiz-start-perks">
+          <div class="quiz-start-perk"><span class="quiz-start-perk-icon">📋</span> Spersonalizowany Protokół Bezpieczeństwa dopasowany do Twojego stylu życia</div>
+          <div class="quiz-start-perk"><span class="quiz-start-perk-icon">📊</span> Twój wynik WRO – dowiedz się, jak duże jest realne ryzyko</div>
+          <div class="quiz-start-perk"><span class="quiz-start-perk-icon">🎁</span> Kod rabatowy -15% na spersonalizowany zestaw (ważny 48h)</div>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-btn-next" onclick="goTo(2)">Rozpocznij Audyt Bezpieczeństwa →</button>
+        </div>
+      </div>
+
+      <!-- SLIDE 2: Q1 – Gdzie spędzasz czas -->
+      <div class="quiz-slide" id="slide-2">
+        <div class="quiz-q-tag">📍 Pytanie 1 z 8</div>
+        <h3 class="quiz-q-text">Gdzie najczęściej spędzasz czas na zewnątrz?</h3>
+        <p class="quiz-q-hint">💡 Wybierz opcję, która najlepiej opisuje Twój styl życia</p>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="selectOption(this,'q1','park',2)" data-segment="mama,turysta">
+            <span class="quiz-option-icon">🏙️</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Park miejski / osiedlowa zieleń</span>
+              <span class="quiz-option-desc">Codzienne spacery blisko domu</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q1','las',3)" data-segment="odkrywca,wedkarz">
+            <span class="quiz-option-icon">🌲</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Las / szlaki turystyczne</span>
+              <span class="quiz-option-desc">Trekking, bieganie, wędrówki</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q1','ogrod',2)" data-segment="ogrodnik">
+            <span class="quiz-option-icon">🌻</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Ogród / działka</span>
+              <span class="quiz-option-desc">Praca w ogrodzie, relaks na działce</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q1','woda',3)" data-segment="wedkarz">
+            <span class="quiz-option-icon">🎣</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Nad wodą / łąki / pola</span>
+              <span class="quiz-option-desc">Wędkarstwo, polowania, przyroda</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q1','gory',3)" data-segment="odkrywca,turysta">
+            <span class="quiz-option-icon">⛰️</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Góry / wycieczki weekendowe</span>
+              <span class="quiz-option-desc">Turystyka, obozy, wyprawy</span>
+            </div>
+          </button>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-btn-back" onclick="goTo(1)">← Wróć</button>
+          <button class="quiz-btn-next" id="next-2" disabled onclick="goTo(3)">Dalej →</button>
+        </div>
+      </div>
+
+      <!-- SLIDE 3: Q2 – Kogo chronisz -->
+      <div class="quiz-slide" id="slide-3">
+        <div class="quiz-q-tag">👨‍👩‍👧 Pytanie 2 z 8</div>
+        <h3 class="quiz-q-text">Kogo przede wszystkim chcesz chronić?</h3>
+        <p class="quiz-q-hint">💡 Wybierz najważniejszą dla Ciebie grupę</p>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="selectOption(this,'q2','dzieci',3)" data-segment="mama">
+            <span class="quiz-option-icon">👶</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Małe dzieci (do 10 lat)</span>
+              <span class="quiz-option-desc">Bezpieczeństwo składu to priorytet</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q2','rodzina',2)" data-segment="mama,turysta">
+            <span class="quiz-option-icon">👨‍👩‍👧‍👦</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Całą rodzinę, w tym dzieci</span>
+              <span class="quiz-option-desc">Jedno rozwiązanie dla wszystkich</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q2','siebie',2)" data-segment="odkrywca,wedkarz">
+            <span class="quiz-option-icon">🧍</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Przede wszystkim siebie</span>
+              <span class="quiz-option-desc">Aktywność outdoorowa, sport</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q2','pies',3)" data-segment="pies">
+            <span class="quiz-option-icon">🐕</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Siebie i swojego psa</span>
+              <span class="quiz-option-desc">Ochrona dla mnie i czworonoga</span>
+            </div>
+          </button>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-btn-back" onclick="goTo(2)">← Wróć</button>
+          <button class="quiz-btn-next" id="next-3" disabled onclick="goTo(4)">Dalej →</button>
+        </div>
+      </div>
+
+      <!-- SLIDE 4: Q3 – Jak często -->
+      <div class="quiz-slide" id="slide-4">
+        <div class="quiz-q-tag">📅 Pytanie 3 z 8</div>
+        <h3 class="quiz-q-text">Jak często wychodzisz na zewnątrz w sezonie wiosenno-letnim?</h3>
+        <p class="quiz-q-hint">💡 Twoja odpowiedź wpłynie na obliczenie wskaźnika WRO</p>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="selectOption(this,'q3','rzadko',1)">
+            <span class="quiz-option-icon">🌤️</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Rzadko – kilka razy w miesiącu</span>
+              <span class="quiz-option-desc">Okazjonalne wyjścia</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q3','kilka',2)">
+            <span class="quiz-option-icon">🌳</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Kilka razy w tygodniu</span>
+              <span class="quiz-option-desc">Regularne wyjścia, weekendowe wycieczki</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q3','codziennie',3)">
+            <span class="quiz-option-icon">☀️</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Codziennie lub prawie codziennie</span>
+              <span class="quiz-option-desc">Spacery z psem, dziećmi, bieganie</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q3','zawodowo',3)">
+            <span class="quiz-option-icon">🌿</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Prawie cały dzień na zewnątrz</span>
+              <span class="quiz-option-desc">Praca w ogrodzie, leśnik, rolnik</span>
+            </div>
+          </button>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-btn-back" onclick="goTo(3)">← Wróć</button>
+          <button class="quiz-btn-next" id="next-4" disabled onclick="goTo(5)">Dalej →</button>
+        </div>
+      </div>
+
+      <!-- SLIDE 5: EDUKACJA 1 -->
+      <div class="quiz-slide" id="slide-5">
+        <div class="quiz-edu">
+          <div class="quiz-edu-tag">💡 Wiedziałeś/aś?</div>
+          <div class="quiz-edu-title">Kleszcze w Polsce – fakty, które zaskakują</div>
+          <div class="quiz-edu-stats">
+            <div class="quiz-edu-stat">
+              <div class="quiz-edu-stat-num">29 347</div>
+              <div class="quiz-edu-stat-label">przypadków boreliozy (2024)</div>
+            </div>
+            <div class="quiz-edu-stat">
+              <div class="quiz-edu-stat-num">+69%</div>
+              <div class="quiz-edu-stat-label">wzrost w 2 lata</div>
+            </div>
+            <div class="quiz-edu-stat">
+              <div class="quiz-edu-stat-num">9 mies.</div>
+              <div class="quiz-edu-stat-label">sezon aktywności</div>
+            </div>
+          </div>
+          <div class="quiz-edu-text">To powszechny mit, że kleszcze są problemem wyłącznie latem. Sezon aktywności kleszczy trwa w Polsce od <strong>wczesnej wiosny (marzec)</strong> aż do <strong>późnej jesieni (listopad)</strong>.</div>
+          <div class="quiz-edu-highlight">🏙️ Kleszcze w mieście to nie mit. Badania wykazują ich obecność w ponad 70% miejskich parków w Polsce.</div>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-btn-back" onclick="goTo(4)">← Wróć</button>
+          <button class="quiz-btn-next" onclick="goTo(6)">Rozumiem, kontynuuj audyt →</button>
+        </div>
+      </div>
+
+      <!-- SLIDE 6: Q4 – Obecna ochrona -->
+      <div class="quiz-slide" id="slide-6">
+        <div class="quiz-q-tag">🛡️ Pytanie 4 z 8</div>
+        <h3 class="quiz-q-text">Jak teraz chronisz siebie i bliskich przed kleszczami?</h3>
+        <p class="quiz-q-hint">💡 Bądź szczera/szczery – to pomoże nam dobrać najlepsze rozwiązanie</p>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="selectOption(this,'q4','nic',3)">
+            <span class="quiz-option-icon">😰</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Nic nie używam – mam nadzieję, że się uda</span>
+              <span class="quiz-option-desc">Ryzyko jest, ale nie wiem co wybrać</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q4','deet',2)">
+            <span class="quiz-option-icon">🧴</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Używam preparatów z DEET</span>
+              <span class="quiz-option-desc">Skuteczne, ale martwię się składem</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q4','naturalne',1)">
+            <span class="quiz-option-icon">🌿</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Naturalne olejki / domowe sposoby</span>
+              <span class="quiz-option-desc">Wolę naturalne, ale nie jestem pewna/y skuteczności</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q4','ubranie',1)">
+            <span class="quiz-option-icon">👕</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Tylko długie ubranie</span>
+              <span class="quiz-option-desc">Mechaniczna ochrona, bez preparatów</span>
+            </div>
+          </button>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-btn-back" onclick="goTo(5)">← Wróć</button>
+          <button class="quiz-btn-next" id="next-6" disabled onclick="goTo(7)">Dalej →</button>
+        </div>
+      </div>
+
+      <!-- SLIDE 7: Q5 – Priorytety -->
+      <div class="quiz-slide" id="slide-7">
+        <div class="quiz-q-tag">⭐ Pytanie 5 z 8</div>
+        <h3 class="quiz-q-text">Co jest dla Ciebie najważniejsze przy wyborze preparatu?</h3>
+        <p class="quiz-q-hint">💡 Możesz wybrać jedną, najważniejszą opcję</p>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="selectOption(this,'q5','bezpieczenstwo',3)" data-segment="mama">
+            <span class="quiz-option-icon">🛡️</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Bezpieczeństwo składu</span>
+              <span class="quiz-option-desc">Szczególnie ważne przy dzieciach i zwierzętach</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q5','skutecznosc',3)" data-segment="odkrywca,wedkarz">
+            <span class="quiz-option-icon">💪</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Maksymalna skuteczność</span>
+              <span class="quiz-option-desc">Długi czas działania, pewna ochrona</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q5','naturalny',2)" data-segment="ogrodnik,pies">
+            <span class="quiz-option-icon">🌱</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Naturalny skład</span>
+              <span class="quiz-option-desc">Bez chemii, ekologiczne podejście</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q5','wygoda',2)" data-segment="turysta">
+            <span class="quiz-option-icon">✨</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Wygoda użycia</span>
+              <span class="quiz-option-desc">Lekki, szybki w aplikacji, nie klei</span>
+            </div>
+          </button>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-btn-back" onclick="goTo(6)">← Wróć</button>
+          <button class="quiz-btn-next" id="next-7" disabled onclick="goTo(8)">Dalej →</button>
+        </div>
+      </div>
+
+      <!-- SLIDE 8: Q6 – Rytuał sprawdzania (mikro-interakcja) -->
+      <div class="quiz-slide" id="slide-8">
+        <div class="quiz-q-tag">🔍 Pytanie 6 z 8 – KLUCZOWE</div>
+        <h3 class="quiz-q-text">Ile czasu spędzasz na sprawdzaniu skóry po powrocie z zewnątrz?</h3>
+        <p class="quiz-q-hint">💡 To pytanie pomoże nam ocenić poziom stresu związanego z ochroną</p>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="selectOption(this,'q6','spokojnie',1); hideToast()">
+            <span class="quiz-option-icon">😌</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Prawie wcale – nie martwię się tym</span>
+              <span class="quiz-option-desc">Mam spokój w tej kwestii</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q6','pobieznie',2); hideToast()">
+            <span class="quiz-option-icon">🔍</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Kilka minut – sprawdzam pobieżnie</span>
+              <span class="quiz-option-desc">Szybki przegląd po powrocie</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q6','dokladnie',3); showToast('⏰','To aż <strong>10 minut Twojego życia</strong>, które każdy spacer zabiera Ci lęk. Nutta® powstała właśnie po to, by skrócić ten czas do zera i <strong>oddać Ci spokój, na który zasługujesz</strong>.')">
+            <span class="quiz-option-icon">😰</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Ponad 10 minut – dokładnie przeszukuję</span>
+              <span class="quiz-option-desc">Sprawdzam każdy centymetr skóry</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q6','stres',3); showToast('💚','Rozumiemy ten lęk. <strong>Nie jesteś sama/sam</strong> – tak czuje się ponad 60% rodziców. Nutta® to Twój spokój w butelce – zaaplikuj przed wyjściem i <strong>zapomnij o strachu</strong>.')">
+            <span class="quiz-option-icon">😱</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">To jest dla mnie bardzo stresujące przeżycie</span>
+              <span class="quiz-option-desc">Panikuję po każdym wyjściu na zewnątrz</span>
+            </div>
+          </button>
+        </div>
+        <div class="quiz-toast" id="microToast">
+          <span class="quiz-toast-icon" id="toastIcon"></span>
+          <span id="toastText"></span>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-btn-back" onclick="goTo(7)">← Wróć</button>
+          <button class="quiz-btn-next" id="next-8" disabled onclick="goTo(9)">Dalej →</button>
+        </div>
+      </div>
+
+      <!-- SLIDE 9: Q7 – Historia -->
+      <div class="quiz-slide" id="slide-9">
+        <div class="quiz-q-tag">📖 Pytanie 7 z 8</div>
+        <h3 class="quiz-q-text">Czy Ty lub ktoś bliski miał kiedyś kontakt z kleszczem?</h3>
+        <p class="quiz-q-hint">💡 Twoja odpowiedź pomoże nam spersonalizować rekomendacje</p>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="selectOption(this,'q7','tak_borelioza',3)">
+            <span class="quiz-option-icon">🏥</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Tak, i skończyło się leczeniem boreliozy</span>
+              <span class="quiz-option-desc">Wiem, jak poważna jest ta choroba</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q7','tak_usuniety',2)">
+            <span class="quiz-option-icon">😟</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Tak, kleszcz był usuwany, ale bez powikłań</span>
+              <span class="quiz-option-desc">Nieprzyjemne doświadczenie</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q7','nie_strach',2)">
+            <span class="quiz-option-icon">😰</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Nie, ale bardzo się tego boję</span>
+              <span class="quiz-option-desc">Wolę zapobiegać niż leczyć</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q7','nie_spokojnie',1)">
+            <span class="quiz-option-icon">😊</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Nie, i nie martwię się tym zbytnio</span>
+              <span class="quiz-option-desc">Chcę być ostrożna/y, ale bez paniki</span>
+            </div>
+          </button>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-btn-back" onclick="goTo(8)">← Wróć</button>
+          <button class="quiz-btn-next" id="next-9" disabled onclick="goTo(10)">Dalej →</button>
+        </div>
+      </div>
+
+      <!-- SLIDE 10: Q8 – Budżet -->
+      <div class="quiz-slide" id="slide-10">
+        <div class="quiz-q-tag">💰 Pytanie 8 z 8 – Ostatnie!</div>
+        <h3 class="quiz-q-text">Jaki budżet miesięcznie przeznaczasz na ochronę przed kleszczami?</h3>
+        <p class="quiz-q-hint">💡 Ostatnie pytanie – jesteś prawie na mecie!</p>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="selectOption(this,'q8','malo',1)">
+            <span class="quiz-option-icon">💵</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Do 30 zł miesięcznie</span>
+              <span class="quiz-option-desc">Szukam dobrego stosunku jakości do ceny</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q8','sredni',2)">
+            <span class="quiz-option-icon">💴</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">30–70 zł miesięcznie</span>
+              <span class="quiz-option-desc">Inwestuję w sprawdzone rozwiązania</span>
+            </div>
+          </button>
+          <button class="quiz-option" onclick="selectOption(this,'q8','wysoki',3)">
+            <span class="quiz-option-icon">💎</span>
+            <div class="quiz-option-content">
+              <span class="quiz-option-label">Powyżej 70 zł miesięcznie</span>
+              <span class="quiz-option-desc">Bezpieczeństwo rodziny jest bezcenne</span>
+            </div>
+          </button>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-btn-back" onclick="goTo(9)">← Wróć</button>
+          <button class="quiz-btn-next" id="next-10" disabled onclick="goTo(11)">Dalej →</button>
+        </div>
+      </div>
+
+      <!-- SLIDE 11: EDUKACJA 2 – Citriodiol -->
+      <div class="quiz-slide" id="slide-11">
+        <div class="quiz-edu">
+          <div class="quiz-edu-tag">🌿 Citriodiol® – Twoja Ochrona</div>
+          <div class="quiz-edu-title">Dlaczego Nutta® jest inna niż wszystko, czego używałeś/aś?</div>
+          <div class="quiz-edu-text" style="margin-bottom:12px;">Nutta® zawiera Citriodiol® – jedyny naturalny składnik aktywny rekomendowany przez CDC jako skuteczna alternatywa dla DEET.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+            <span style="background:rgba(232,130,26,0.2);color:var(--citrus-light);padding:4px 12px;border-radius:50px;font-size:0.78rem;font-weight:700;">✅ Rekomendacja CDC</span>
+            <span style="background:rgba(232,130,26,0.2);color:var(--citrus-light);padding:4px 12px;border-radius:50px;font-size:0.78rem;font-weight:700;">🇬🇧 Wybór Armii Brytyjskiej</span>
+            <span style="background:rgba(232,130,26,0.2);color:var(--citrus-light);padding:4px 12px;border-radius:50px;font-size:0.78rem;font-weight:700;">🏆 Parents' Picks 2025</span>
+            <span style="background:rgba(232,130,26,0.2);color:var(--citrus-light);padding:4px 12px;border-radius:50px;font-size:0.78rem;font-weight:700;">🌿 Bez DEET</span>
+          </div>
+          <div class="quiz-edu-highlight" style="margin-top:16px;">⏱️ Jedna aplikacja = do 5 godzin ochrony przed kleszczami. Potwierdzone badaniami GIS nr 9183/23.</div>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-btn-back" onclick="goTo(10)">← Wróć</button>
+          <button class="quiz-btn-next" onclick="goTo(12)">Oblicz mój wynik WRO →</button>
+        </div>
+      </div>
+
+      <!-- SLIDE 12: EMAIL GATE -->
+      <div class="quiz-slide" id="slide-12">
+        <div style="text-align:center;margin-bottom:6px;font-size:2rem;">🎯</div>
+        <h3 class="quiz-email-title">Twój wynik jest gotowy!</h3>
+        <p class="quiz-email-sub">Podaj swój e-mail, aby otrzymać spersonalizowany Protokół Bezpieczeństwa i kod rabatowy -15%</p>
+        <div class="quiz-email-perks">
+          <div class="quiz-email-perk"><span class="quiz-email-perk-check">✓</span> Spersonalizowany Protokół Bezpieczeństwa dopasowany do Twoich odpowiedzi</div>
+          <div class="quiz-email-perk"><span class="quiz-email-perk-check">✓</span> Twój Wskaźnik WRO z dokładną interpretacją ryzyka</div>
+          <div class="quiz-email-perk"><span class="quiz-email-perk-check">✓</span> Kod rabatowy -15% na Twój spersonalizowany zestaw (ważny 48h)</div>
+        </div>
+        <div class="quiz-form">
+          <input type="text" class="quiz-input" id="userName" placeholder="Twoje imię (opcjonalnie)">
+          <input type="email" class="quiz-input" id="userEmail" placeholder="Adres e-mail *" required>
+          <p class="quiz-rodo">🔒 Twoje dane są bezpieczne. Możesz wypisać się z listy w dowolnym momencie. Nie wysyłamy spamu. Administratorem danych jest Klaudyna Hebda Nature.</p>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-btn-back" onclick="goTo(11)">← Wróć</button>
+          <button class="quiz-btn-submit" onclick="submitQuiz()">🎁 Odbierz Wyniki i Kod -15% →</button>
+        </div>
+      </div>
+
+    </div><!-- end quiz-wrapper -->
+  </div>
+</section>
+
+<!-- ─── RESULTS SECTION ─── -->
+<section id="results-section">
+  <div class="results-hero">
+    <div class="results-segment-label" id="resultSegmentLabel">Twój Profil</div>
+    <h2 class="results-name" id="resultName">Twój Spersonalizowany Protokół</h2>
+    <p class="results-tagline" id="resultTagline">Oparty na Twoich odpowiedziach</p>
+    <div class="wro-gauge">
+      <svg viewBox="0 0 160 160">
+        <circle class="wro-gauge-bg" cx="80" cy="80" r="65"/>
+        <circle class="wro-gauge-fill" id="wroGaugeFill" cx="80" cy="80" r="65"/>
+      </svg>
+      <div class="wro-gauge-text">
+        <span class="wro-score" id="wroScore">0</span>
+        <span class="wro-max">/100</span>
+      </div>
+    </div>
+    <div class="wro-label" id="wroLabel">Obliczanie...</div>
+  </div>
+
+  <div class="results-body">
+    <div class="results-intro">
+      <div class="results-intro-title" id="resultIntroTitle">Twoja sytuacja</div>
+      <p class="results-intro-text" id="resultIntroText"></p>
+    </div>
+
+    <div class="results-protocol">
+      <div class="results-protocol-title">📋 Twój Plan Bezpiecznych Wyjść</div>
+      <div class="protocol-steps" id="protocolSteps"></div>
+    </div>
+
+    <div class="results-products">
+      <div class="results-products-title">🛒 Twoja Rekomendacja: <span id="resultSetName">Zestaw Nutta®</span></div>
+      <div class="product-cards" id="productCards"></div>
+    </div>
+
+    <div class="results-promo">
+      <div class="promo-label">🎁 Twój Jednorazowy Kod Rabatowy</div>
+      <div class="promo-code" id="promoCode">NUTTA15</div>
+      <div class="promo-discount" id="promoDiscount">-15% na Twój Spersonalizowany Zestaw</div>
+      <div class="promo-timer">⏰ Ważny jeszcze: <span id="countdown">47:59:59</span></div>
+    </div>
+
+    <div class="results-reviews">
+      <div class="results-reviews-title">⭐ Co mówią osoby takie jak Ty</div>
+      <div id="resultReviews"></div>
+    </div>
+
+    <div class="results-cta">
+      <h3 class="results-cta-title" id="resultCtaTitle">Odzyskaj spokój już dziś! 🛡️</h3>
+      <p class="results-cta-sub" id="resultCtaSub">Nie pozwól, by lęk przed kleszczami odebrał Ci radość z natury.</p>
+      <a href="https://klaudynahebda.pl/sklep/nutta-odstraszacz-kleszczy/" target="_blank" class="results-cta-btn">🛒 Zamów z kodem <span id="ctaCode">NUTTA15</span> →</a>
+      <div class="results-cta-note" id="resultCtaNote">Kod ważny 48h · Darmowa dostawa od 199 zł</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <p>© 2026 Nutta® by <a href="https://klaudynahebda.pl" target="_blank">Klaudyna Hebda Nature</a> · Rejestracja GIS nr 9183/23</p>
+  <p style="margin-top:8px;"><a href="#">Polityka Prywatności</a> · <a href="#">Regulamin</a> · <a href="https://citriodiol.com" target="_blank">Citriodiol®</a></p>
+</footer>
+
+<script>
+// ─── STATE ───
+const state = {
+  currentSlide: 1,
+  answers: {},
+  scores: { mama:0, odkrywca:0, pies:0, ogrodnik:0, wedkarz:0, turysta:0 },
+  totalScore: 0,
+  segment: null
+};
+
+// ─── SEGMENT DATA ───
+const segments = {
+  mama: {
+    label: 'Matka-Strażniczka',
+    name: 'Twój Profil: Matka-Strażniczka',
+    tagline: 'Bezpieczeństwo Twoich dzieci to Twój priorytet – i słusznie',
+    heroBg: 'img/hero-mama.jpg',
+    heroHeadline: 'Twoje dzieci zasługują<br>na <span class="accent">bezpieczne spacery</span><br>bez strachu',
+    heroSub: 'Nutta® z Citriodiol® – bezpieczna dla dzieci od 3. roku życia. Naturalny skład, cytrusowy zapach, który dzieci uwielbiają. Jedno psiknięcie = 5 godzin spokoju dla całej rodziny.',
+    wroBase: 75,
+    wroLabel: '🔴 Wysokie Ryzyko',
+    introTitle: 'Twoja sytuacja jako Mamy',
+    introText: 'Regularne wyjścia z dziećmi w połączeniu z brakiem regularnej ochrony stwarzają wysokie ryzyko ukąszenia. Twoje dzieci są szczególnie narażone – ich skóra jest cieńsza, a układ odpornościowy mniej dojrzały. Nutta® z Citriodiol® to jedyna naturalna ochrona rekomendowana przez CDC, bezpieczna dla dzieci od 3. roku życia.',
+    protocol: [
+      { icon:'🌅', title:'Przed wyjściem – Aplikacja Nutta®', desc:'Aplikuj Nutta® na odsłonięte partie ciała dziecka – szczególnie stopy, kostki, łydki i nadgarstki. Odczekaj chwilę, aż preparat wsiąknie. Jedno psiknięcie = 5 godzin spokoju.' },
+      { icon:'🌳', title:'W trakcie – Zachowaj spokój', desc:'Unikaj siadania bezpośrednio na trawie. Zachęcaj dzieci do pozostawania na ścieżkach. Przy dłuższym pobycie w lesie – odśwież aplikację po 5 godzinach.' },
+      { icon:'🏠', title:'Po powrocie – Skrócony rytuał', desc:'Dzięki barierze Nutta® Twój rytuał sprawdzania może być krótszy i spokojniejszy. Sprawdź kluczowe miejsca: za uszami, na szyi, pod pachami i w zgięciach kolan.' }
+    ],
+    setName: 'Zestaw Spokojnej Mamy',
+    products: [
+      { icon:'🧴', name:'Nutta® 200 ml – Opakowanie Rodzinne', desc:'Wydajne opakowanie dla całej rodziny. Do 5h ochrony, bez DEET.', price:'59 zł' },
+      { icon:'👜', name:'Nutta® 100 ml – Do Torebki', desc:'Idealna do torebki lub plecaka dziecka. Zawsze pod ręką.', price:'39 zł' }
+    ],
+    promoCode: 'MAMA15',
+    promoDiscount: '-15% na Zestaw Spokojnej Mamy',
+    reviews: [
+      { stars:'★★★★★', text:'„Pierwszy raz od lat weszłam z dziećmi do lasu bez strachu. Nutta pachnie przepięknie, dzieci same proszą o psikanie. Koniec z panicznym sprawdzaniem po każdym spacerze!"', author:'Karolina M., mama 2 dzieci · TrustMate' },
+      { stars:'★★★★★', text:'„Wreszcie produkt, który jest skuteczny I bezpieczny dla maluchów. Moja 4-latka uwielbia cytrusowy zapach. Polecam każdej mamie!"', author:'Agnieszka K., mama 3-latki · TrustMate' }
+    ],
+    ctaTitle: 'Mamo, odzyskaj spokój już dziś! 🛡️',
+    ctaSub: 'Nie pozwól, by lęk przed kleszczami znów odebrał Wam radość ze spaceru. Zabezpiecz swoją rodzinę z kodem MAMA15 (-15%).',
+    ctaNote: 'Kod MAMA15 · Ważny 48h · Darmowa dostawa od 199 zł'
+  },
+  odkrywca: {
+    label: 'Aktywny Odkrywca',
+    name: 'Twój Profil: Aktywny Odkrywca',
+    tagline: 'Twoja przygoda nie powinna mieć granic – kleszcze też nie muszą jej wyznaczać',
+    heroBg: 'img/hero-odkrywca.jpg',
+    heroHeadline: 'Biegaj, wędruj, odkrywaj –<br><span class="accent">bez zatrzymania</span><br>przez kleszcze',
+    heroSub: 'Nutta® z Citriodiol® – lekka, szybkoschnąca, nie klei. Idealna na trail running, trekking i każdą aktywność outdoorową. Do 5 godzin pewnej ochrony. Rekomendacja Armii Brytyjskiej.',
+    wroBase: 82,
+    wroLabel: '🔴 Bardzo Wysokie Ryzyko',
+    introTitle: 'Twoja sytuacja jako Aktywnego Odkrywcy',
+    introText: 'Intensywna aktywność w terenie leśnym i górskim to najwyższy poziom ekspozycji na kleszcze. Podczas biegu i trekkingu wchodzisz w kontakt z roślinnością, gdzie kleszcze czekają na żywiciela. Twój wynik WRO wskazuje na bardzo wysokie ryzyko – regularna ochrona to nie opcja, to konieczność.',
+    protocol: [
+      { icon:'🏃', title:'Przed treningiem – Szybka aplikacja', desc:'Nutta® wsiąka w 30 sekund i nie klei. Aplikuj na łydki, uda, nadgarstki i szyję. Lekka formuła nie przeszkadza w ruchu ani nie zatyka porów.' },
+      { icon:'⛰️', title:'W trakcie – Pełna swoboda', desc:'Nutta® działa niezależnie od aktywności fizycznej. Przy intensywnym poceniu – odśwież aplikację po 3-4 godzinach. Na długich trasach weź ze sobą butelkę 100 ml.' },
+      { icon:'🚿', title:'Po powrocie – Szybki przegląd', desc:'Sprawdź kluczowe miejsca: pachwiny, pachy, za kolanami, szyja. Dzięki Nutta® ryzyko jest minimalne, ale 2-minutowy przegląd to dobra praktyka.' }
+    ],
+    setName: 'Zestaw Aktywnego Odkrywcy',
+    products: [
+      { icon:'🎒', name:'Nutta® 100 ml – Do Plecaka', desc:'Kompaktowa, lekka. Idealna na szlak i do plecaka biegowego.', price:'39 zł' },
+      { icon:'🧴', name:'Nutta® 200 ml – Baza domowa', desc:'Duże opakowanie do aplikacji przed każdym treningiem.', price:'59 zł' }
+    ],
+    promoCode: 'TRAIL15',
+    promoDiscount: '-15% na Zestaw Aktywnego Odkrywcy',
+    reviews: [
+      { stars:'★★★★★', text:'„Używam na każdy bieg w lesie. Lekka, nie klei, zapach cytrusowy – idealna. W tym sezonie zero kleszczy, a biegam po Puszczy Kampinoskiej 4x w tygodniu!"', author:'Piotr K., trail runner · TrustMate' },
+      { stars:'★★★★★', text:'„Przetestowałem na 3-dniowym trekkingu w Bieszczadach. Zero kleszczy, zero problemów. Lekka, szybkoschnąca, nie przeszkadza w ruchu. Nowa stała pozycja w moim plecaku!"', author:'Marek S., trekker · TrustMate' }
+    ],
+    ctaTitle: 'Ruszaj w teren bez obaw! 🏃',
+    ctaSub: 'Nie pozwól, by kleszcze wyznaczały granice Twoich przygód. Zamów z kodem TRAIL15 (-15%).',
+    ctaNote: 'Kod TRAIL15 · Ważny 48h · Darmowa dostawa od 199 zł'
+  },
+  pies: {
+    label: 'Właściciel Psa',
+    name: 'Twój Profil: Właściciel Psa',
+    tagline: 'Ty i Twój czworonóg zasługujecie na bezpieczne spacery',
+    heroBg: 'img/hero-pies.jpg',
+    heroHeadline: 'Spacery z psem<br><span class="accent">bez kleszczowego</span><br>stresu',
+    heroSub: 'Nutta® z Citriodiol® – bezpieczna dla Ciebie i Twojego psa. Naturalny skład bez toksycznych substancji. Chroń siebie podczas każdego spaceru, niezależnie od pory roku.',
+    wroBase: 78,
+    wroLabel: '🔴 Wysokie Ryzyko',
+    introTitle: 'Twoja sytuacja jako Właściciela Psa',
+    introText: 'Codzienne spacery z psem w parku, lesie czy na łące to regularna ekspozycja na kleszcze – zarówno dla Ciebie, jak i dla Twojego pupila. Psy przynoszą kleszcze do domu, skąd mogą przenieść się na Ciebie lub Twoich bliskich. Ochrona siebie podczas spacerów to pierwszy krok.',
+    protocol: [
+      { icon:'🐕', title:'Przed spacerem – Chroń siebie', desc:'Aplikuj Nutta® na odsłonięte partie ciała – szczególnie łydki, kostki i nadgarstki. Nutta® jest bezpieczna dla Ciebie, a jej naturalny zapach nie drażni psiego nosa.' },
+      { icon:'🌿', title:'W trakcie – Trzymaj się ścieżek', desc:'Unikaj wchodzenia w wysoką trawę i zarośla. Kleszcze czekają na źdźbłach trawy na wysokości 20-50 cm. Trzymaj psa na smyczy w gęstej roślinności.' },
+      { icon:'🏠', title:'Po powrocie – Podwójny przegląd', desc:'Sprawdź siebie (szczególnie łydki, pachwiny, pachy) i dokładnie przeczesz sierść psa. Skup się na głowie, uszach, pachwinach i między palcami.' }
+    ],
+    setName: 'Zestaw Właściciela Psa',
+    products: [
+      { icon:'🧴', name:'Nutta® 200 ml – Ochrona dla Ciebie', desc:'Wydajne opakowanie na cały sezon spacerów. Do 5h ochrony.', price:'59 zł' },
+      { icon:'🎒', name:'Nutta® 100 ml – Na spacer', desc:'Kompaktowa butelka do kieszeni lub torby na spacer.', price:'39 zł' }
+    ],
+    promoCode: 'PIES15',
+    promoDiscount: '-15% na Zestaw Właściciela Psa',
+    reviews: [
+      { stars:'★★★★★', text:'„Mój labrador uwielbia las. Odkąd używam Nutty na siebie podczas spacerów – zero kleszczy na mnie. Naturalny skład to dla mnie priorytet. Polecam każdemu właścicielowi psa!"', author:'Anna W., właścicielka labradora · TrustMate' },
+      { stars:'★★★★★', text:'„Codziennie 2 spacery z owczarkiem. Nutta® chroni mnie skutecznie, a pies nie reaguje na zapach. W końcu spokojne spacery bez stresu o kleszcze!"', author:'Tomasz B., właściciel owczarka · TrustMate' }
+    ],
+    ctaTitle: 'Bezpieczne spacery dla Was obojga! 🐕',
+    ctaSub: 'Chroń siebie podczas każdego spaceru z psem. Zamów z kodem PIES15 (-15%).',
+    ctaNote: 'Kod PIES15 · Ważny 48h · Darmowa dostawa od 199 zł'
+  },
+  ogrodnik: {
+    label: 'Ogrodnik / Działkowiec',
+    name: 'Twój Profil: Ogrodnik / Działkowiec',
+    tagline: 'Twój ogród powinien być Twoim azylem, nie źródłem lęku',
+    heroBg: 'img/hero-ogrodnik.jpg',
+    heroHeadline: 'Pracuj w ogrodzie<br><span class="accent">bez przerw</span><br>na kleszcze',
+    heroSub: 'Nutta® z Citriodiol® – idealna do długiej pracy w ogrodzie. Naturalna, nie niszczy roślin, nie drażni skóry przy wielogodzinnym użytkowaniu. Do 5 godzin ochrony.',
+    wroBase: 72,
+    wroLabel: '🟠 Podwyższone Ryzyko',
+    introTitle: 'Twoja sytuacja jako Ogrodnika',
+    introText: 'Praca w ogrodzie i na działce to długotrwały kontakt z trawą, krzewami i ziemią – środowiskiem, w którym kleszcze czują się doskonale. Godziny spędzone przy pieleniu, przycinaniu i sadzeniu to godziny ekspozycji. Nutta® zapewnia ochronę przez cały czas pracy w ogrodzie.',
+    protocol: [
+      { icon:'🌱', title:'Przed pracą – Aplikacja na skórę', desc:'Aplikuj Nutta® na łydki, kostki, nadgarstki i szyję. Naturalna formuła nie niszczy roślin ani nie drażni skóry przy wielogodzinnym użytkowaniu.' },
+      { icon:'🌻', title:'W trakcie – Pracuj spokojnie', desc:'Nutta® działa do 5 godzin. Przy całodniowej pracy odśwież aplikację po południu. Szczególnie ważne przy pracy w wysokiej trawie i przy żywopłotach.' },
+      { icon:'🏡', title:'Po pracy – Szybki przegląd', desc:'Po powrocie do domu sprawdź łydki, kostki, pachwiny i pachy. Dzięki Nutta® ryzyko jest znacznie zredukowane, ale 2-minutowy przegląd to dobry nawyk.' }
+    ],
+    setName: 'Zestaw Ogrodnika',
+    products: [
+      { icon:'🧴', name:'Nutta® 200 ml – Do Ogrodu', desc:'Wydajne opakowanie na cały sezon ogrodniczy. Do 5h ochrony.', price:'59 zł' },
+      { icon:'🌿', name:'Nutta® 100 ml – Zapasowy', desc:'Zawsze pod ręką w szopie lub na tarasie.', price:'39 zł' }
+    ],
+    promoCode: 'OGROD15',
+    promoDiscount: '-15% na Zestaw Ogrodnika',
+    reviews: [
+      { stars:'★★★★★', text:'„Spędzam w ogrodzie po 4-6 godzin dziennie. Nutta® to moja stała towarzyszka od 2 sezonów. Naturalny skład, nie niszczy roślin, a kleszcze omijają mnie szerokim łukiem!"', author:'Halina M., ogrodniczka · TrustMate' },
+      { stars:'★★★★★', text:'„Działka w lesie – kleszcze były moją zmorą. Od kiedy używam Nutty, pracuję spokojnie. Zapach cytrusowy jest przyjemny, nie drażni przy długim użytkowaniu."', author:'Zbigniew K., działkowiec · TrustMate' }
+    ],
+    ctaTitle: 'Pracuj w ogrodzie bez obaw! 🌻',
+    ctaSub: 'Twój ogród to Twój azyl. Chroń się podczas każdej pracy z kodem OGROD15 (-15%).',
+    ctaNote: 'Kod OGROD15 · Ważny 48h · Darmowa dostawa od 199 zł'
+  },
+  wedkarz: {
+    label: 'Wędkarz / Myśliwy',
+    name: 'Twój Profil: Wędkarz / Myśliwy',
+    tagline: 'Długie godziny w terenie wymagają niezawodnej ochrony',
+    heroBg: 'img/hero-wedkarz.jpg',
+    heroHeadline: 'Łów ryby, nie kleszcze –<br><span class="accent">ochrona na</span><br>całe godziny',
+    heroSub: 'Nutta® z Citriodiol® – do 5 godzin pewnej ochrony podczas długich sesji nad wodą i w terenie. Bez nieprzyjemnego zapachu, który płoszy ryby. Naturalna i skuteczna.',
+    wroBase: 88,
+    wroLabel: '🔴 Bardzo Wysokie Ryzyko',
+    introTitle: 'Twoja sytuacja jako Wędkarza / Myśliwego',
+    introText: 'Długie godziny w terenie – nad wodą, w łąkach i zaroślach – to ekstremalna ekspozycja na kleszcze. Łąki nadrzeczne i zarośla to ich ulubione siedliska. Twój wynik WRO jest najwyższy ze wszystkich segmentów. Regularna, niezawodna ochrona to absolutna konieczność.',
+    protocol: [
+      { icon:'🎣', title:'Przed wyjściem – Pełna ochrona', desc:'Aplikuj Nutta® na wszystkie odsłonięte partie ciała. Szczególnie ważne: łydki, uda, nadgarstki i szyja. Naturalna formuła nie ma intensywnego zapachu, który mógłby płoszyć ryby.' },
+      { icon:'🌊', title:'W terenie – Odświeżaj co 5 godzin', desc:'Przy całodniowych sesjach odśwież aplikację po 5 godzinach. Weź ze sobą butelkę 100 ml. Szczególnie ważne przy wchodzeniu w wysoką trawę i zarośla.' },
+      { icon:'🏕️', title:'Po powrocie – Dokładny przegląd', desc:'Po długim dniu w terenie wykonaj dokładny przegląd całego ciała. Skup się na pachwinach, pachach, za kolanami i na szyi. Sprawdź też odzież przed wejściem do domu.' }
+    ],
+    setName: 'Zestaw Wędkarza / Myśliwego',
+    products: [
+      { icon:'🧴', name:'Nutta® 200 ml – Baza', desc:'Wydajne opakowanie na cały sezon. Do 5h ochrony, bez zapachu.', price:'59 zł' },
+      { icon:'🎒', name:'Nutta® 100 ml – Do Torby', desc:'Kompaktowa butelka do torby wędkarskiej lub myśliwskiej.', price:'39 zł' }
+    ],
+    promoCode: 'WEDKARZ15',
+    promoDiscount: '-15% na Zestaw Wędkarza / Myśliwego',
+    reviews: [
+      { stars:'★★★★★', text:'„Wędkuję od 30 lat. Kleszcze były moją zmorą – szczególnie nad Narwią. Nutta® to rewolucja. Naturalny zapach nie płoszy ryb, a ochrona jest stuprocentowa. Polecam!"', author:'Stanisław W., wędkarz · TrustMate' },
+      { stars:'★★★★★', text:'„Polowania w Puszczy Białowieskiej – kleszcze były wszędzie. Od kiedy używam Nutty, spokój. Lekka, szybkoschnąca, nie przeszkadza w terenie. Obowiązkowa pozycja w plecaku myśliwego."', author:'Krzysztof M., myśliwy · TrustMate' }
+    ],
+    ctaTitle: 'Łów bez obaw o kleszcze! 🎣',
+    ctaSub: 'Długie godziny w terenie wymagają niezawodnej ochrony. Zamów z kodem WEDKARZ15 (-15%).',
+    ctaNote: 'Kod WEDKARZ15 · Ważny 48h · Darmowa dostawa od 199 zł'
+  },
+  turysta: {
+    label: 'Turysta Okazjonalny',
+    name: 'Twój Profil: Turysta Okazjonalny',
+    tagline: 'Weekendowe wyprawy powinny być relaksem, nie stresem',
+    heroBg: 'img/hero-turysta.jpg',
+    heroHeadline: 'Weekendowe wyprawy<br><span class="accent">pełne przygód</span><br>bez kleszczy',
+    heroSub: 'Nutta® z Citriodiol® – idealna na weekendowe wycieczki i okazjonalne wyprawy. Kompaktowa, lekka, łatwa w użyciu. Zawsze gotowa, gdy jej potrzebujesz.',
+    wroBase: 65,
+    wroLabel: '🟡 Umiarkowane Ryzyko',
+    introTitle: 'Twoja sytuacja jako Turysty Okazjonalnego',
+    introText: 'Weekendowe wycieczki i okazjonalne wyprawy to mniejsza ekspozycja niż u codziennych użytkowników, ale ryzyko nadal istnieje. Brak regularnej ochrony podczas wyjazdów to błąd, który może mieć poważne konsekwencje. Nutta® w małym opakowaniu to idealne rozwiązanie – zawsze pod ręką, gdy wyruszasz w teren.',
+    protocol: [
+      { icon:'🗺️', title:'Przed wycieczką – Spakuj Nuttę', desc:'Nutta® 100 ml to idealna towarzyszka weekendowych wypraw. Zmieści się w każdym plecaku. Aplikuj przed każdym wyjściem w teren.' },
+      { icon:'🌲', title:'W terenie – Ochrona na całą wycieczkę', desc:'Jedna aplikacja chroni do 5 godzin. Na całodniowych wycieczkach odśwież po południu. Szczególnie ważne przy wchodzeniu w las i wysoką trawę.' },
+      { icon:'🏨', title:'Po wycieczce – Szybki przegląd', desc:'Po powrocie do domu lub hotelu sprawdź kluczowe miejsca: za uszami, na szyi, pod pachami i w zgięciach kolan. 2 minuty spokoju ducha.' }
+    ],
+    setName: 'Zestaw Turysty',
+    products: [
+      { icon:'🎒', name:'Nutta® 100 ml – Na Wycieczkę', desc:'Idealna do plecaka. Kompaktowa i lekka. Do 5h ochrony.', price:'39 zł' },
+      { icon:'🧴', name:'Nutta® 200 ml – Rodzinny', desc:'Dla całej rodziny na weekendowe wyprawy. Wydajne opakowanie.', price:'59 zł' }
+    ],
+    promoCode: 'TURYSTA15',
+    promoDiscount: '-15% na Zestaw Turysty',
+    reviews: [
+      { stars:'★★★★★', text:'„Biorę Nuttę na każdy weekendowy wyjazd. Mała butelka, wielka ochrona. W tym roku byliśmy w Bieszczadach, Tatrach i Mazurach – zero kleszczy!"', author:'Joanna P., turystka · TrustMate' },
+      { stars:'★★★★★', text:'„Idealna na wycieczki z dziećmi. Naturalna, bezpieczna, przyjemny zapach. Teraz zawsze jest w naszym plecaku. Polecam każdej rodzinie aktywnej!"', author:'Michał K., tata 2 dzieci · TrustMate' }
+    ],
+    ctaTitle: 'Ruszaj w teren bez obaw! 🗺️',
+    ctaSub: 'Twoje weekendowe przygody powinny być pełne radości, nie stresu. Zamów z kodem TURYSTA15 (-15%).',
+    ctaNote: 'Kod TURYSTA15 · Ważny 48h · Darmowa dostawa od 199 zł'
+  }
+};
+
+// ─── QUIZ LOGIC ───
+function goTo(slideNum) {
+  const current = document.getElementById('slide-' + state.currentSlide);
+  const next = document.getElementById('slide-' + slideNum);
+  if (!next) return;
+  current.classList.remove('active');
+  next.classList.add('active');
+  state.currentSlide = slideNum;
+  updateProgress(slideNum);
+  window.scrollTo({ top: document.getElementById('quiz-section').offsetTop - 80, behavior: 'smooth' });
+}
+
+function updateProgress(slideNum) {
+  const progressWrap = document.getElementById('progressLabel');
+  const fill = document.getElementById('progressFill');
+  const text = document.getElementById('progressText');
+  const pct = document.getElementById('progressPct');
+
+  if (slideNum <= 1) {
+    progressWrap.style.display = 'none';
+    fill.style.width = '0%';
+    return;
+  }
+  progressWrap.style.display = 'flex';
+
+  // Map slides to progress
+  const progressMap = {
+    2: { q:1, label:'Pytanie 1 z 8', pct:12 },
+    3: { q:2, label:'Pytanie 2 z 8', pct:25 },
+    4: { q:3, label:'Pytanie 3 z 8', pct:37 },
+    5: { q:'edu', label:'Ciekawostka', pct:45 },
+    6: { q:4, label:'Pytanie 4 z 8', pct:50 },
+    7: { q:5, label:'Pytanie 5 z 8', pct:62 },
+    8: { q:6, label:'Pytanie 6 z 8', pct:75 },
+    9: { q:7, label:'Pytanie 7 z 8', pct:87 },
+    10: { q:8, label:'Pytanie 8 z 8', pct:95 },
+    11: { q:'edu2', label:'Prawie gotowe!', pct:97 },
+    12: { q:'email', label:'Ostatni krok', pct:99 }
+  };
+
+  const p = progressMap[slideNum];
+  if (p) {
+    fill.style.width = p.pct + '%';
+    text.textContent = p.label;
+    pct.textContent = p.pct + '%';
+  }
+}
+
+function selectOption(btn, question, value, points) {
+  // Deselect all in group
+  const options = btn.closest('.quiz-options').querySelectorAll('.quiz-option');
+  options.forEach(o => o.classList.remove('selected'));
+  btn.classList.add('selected');
+
+  // Store answer
+  state.answers[question] = value;
+
+  // Add to score
+  state.totalScore += (points || 0);
+
+  // Update segment scores based on data-segment attribute
+  const segAttr = btn.getAttribute('data-segment');
+  if (segAttr) {
+    segAttr.split(',').forEach(seg => {
+      if (state.scores[seg.trim()] !== undefined) {
+        state.scores[seg.trim()] += (points || 0);
+      }
+    });
+  }
+
+  // Enable next button
+  const slideNum = state.currentSlide;
+  const nextBtn = document.getElementById('next-' + slideNum);
+  if (nextBtn) nextBtn.disabled = false;
+}
+
+function showToast(icon, text) {
+  const toast = document.getElementById('microToast');
+  document.getElementById('toastIcon').textContent = icon;
+  document.getElementById('toastText').innerHTML = text;
+  toast.classList.add('show');
+}
+
+function hideToast() {
+  document.getElementById('microToast').classList.remove('show');
+}
+
+function submitQuiz() {
+  const email = document.getElementById('userEmail').value;
+  if (!email || !email.includes('@')) {
+    document.getElementById('userEmail').style.borderColor = '#C0392B';
+    document.getElementById('userEmail').focus();
+    return;
+  }
+
+  // Determine segment
+  let maxScore = -1;
+  let topSegment = 'mama';
+  Object.entries(state.scores).forEach(([seg, score]) => {
+    if (score > maxScore) { maxScore = score; topSegment = seg; }
+  });
+
+  // Fallback: use answer patterns
+  if (state.answers.q2 === 'pies') topSegment = 'pies';
+  if (state.answers.q1 === 'ogrod') topSegment = 'ogrodnik';
+  if (state.answers.q1 === 'woda') topSegment = 'wedkarz';
+  if (state.answers.q2 === 'dzieci' || state.answers.q2 === 'rodzina') {
+    if (state.answers.q1 !== 'las' && state.answers.q1 !== 'gory') topSegment = 'mama';
+  }
+
+  state.segment = topSegment;
+  showResults(topSegment);
+}
+
+function showResults(segmentKey) {
+  const seg = segments[segmentKey];
+
+  // Update hero
+  document.getElementById('heroBg').style.backgroundImage = "url('" + seg.heroBg + "')";
+  document.getElementById('heroHeadline').innerHTML = seg.heroHeadline;
+  document.getElementById('heroSub').textContent = seg.heroSub;
+
+  // Hide quiz, show results
+  document.getElementById('quiz-section').style.display = 'none';
+  const resultsSection = document.getElementById('results-section');
+  resultsSection.style.display = 'block';
+
+  // Fill results
+  document.getElementById('resultSegmentLabel').textContent = seg.label;
+  document.getElementById('resultName').textContent = seg.name;
+  document.getElementById('resultTagline').textContent = seg.tagline;
+  document.getElementById('wroLabel').textContent = seg.wroLabel;
+  document.getElementById('resultIntroTitle').textContent = seg.introTitle;
+  document.getElementById('resultIntroText').textContent = seg.introText;
+  document.getElementById('resultSetName').textContent = seg.setName;
+  document.getElementById('promoCode').textContent = seg.promoCode;
+  document.getElementById('promoDiscount').textContent = seg.promoDiscount;
+  document.getElementById('resultCtaTitle').textContent = seg.ctaTitle;
+  document.getElementById('resultCtaSub').textContent = seg.ctaSub;
+  document.getElementById('resultCtaNote').textContent = seg.ctaNote;
+  document.getElementById('ctaCode').textContent = seg.promoCode;
+
+  // Protocol
+  const stepsEl = document.getElementById('protocolSteps');
+  stepsEl.innerHTML = seg.protocol.map((s, i) => `
+    <div class="protocol-step">
+      <div class="protocol-step-num">${i+1}</div>
+      <div>
+        <div class="protocol-step-title">${s.icon} ${s.title}</div>
+        <div class="protocol-step-desc">${s.desc}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Products
+  const productsEl = document.getElementById('productCards');
+  productsEl.innerHTML = seg.products.map(p => `
+    <div class="product-card">
+      <div class="product-card-icon">${p.icon}</div>
+      <div class="product-card-info">
+        <div class="product-card-name">${p.name}</div>
+        <div class="product-card-desc">${p.desc}</div>
+      </div>
+      <div class="product-card-price">${p.price}</div>
+    </div>
+  `).join('');
+
+  // Reviews
+  const reviewsEl = document.getElementById('resultReviews');
+  reviewsEl.innerHTML = seg.reviews.map(r => `
+    <div class="results-review-item">
+      <div class="results-review-stars">${r.stars}</div>
+      <p class="results-review-text">${r.text}</p>
+      <div class="results-review-author">— ${r.author}</div>
+    </div>
+  `).join('');
+
+  // WRO Score animation
+  const wroScore = seg.wroBase + Math.floor(Math.random() * 8);
+  animateWRO(wroScore);
+
+  // Countdown
+  startCountdown();
+
+  // Scroll to results
+  setTimeout(() => {
+    resultsSection.scrollIntoView({ behavior: 'smooth' });
+  }, 100);
+}
+
+function animateWRO(score) {
+  const fill = document.getElementById('wroGaugeFill');
+  const scoreEl = document.getElementById('wroScore');
+  const circumference = 408;
+  const offset = circumference - (score / 100) * circumference;
+
+  let current = 0;
+  const duration = 1500;
+  const start = performance.now();
+
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    current = Math.round(score * eased);
+    scoreEl.textContent = current;
+    fill.style.strokeDashoffset = circumference - (current / 100) * circumference;
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+function startCountdown() {
+  const el = document.getElementById('countdown');
+  let total = 47 * 3600 + 59 * 60 + 59;
+  function tick() {
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    el.textContent = String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    if (total > 0) { total--; setTimeout(tick, 1000); }
+  }
+  tick();
+}
+
+// ─── SCROLL REVEAL ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── SMOOTH NAV ───
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior:'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
